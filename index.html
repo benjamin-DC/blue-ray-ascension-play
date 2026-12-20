@@ -455,78 +455,179 @@ body:not([data-state=pause],[data-state=result]) #questBook{display:none}
 
 #notice.pickReceipt{background:#041521ed;border-block:1px solid #ffcf786b;padding:.32em .8em;max-width:52vw;text-wrap:balance}
 
-/* Permanent discoveries. Two fixed groups, with in-place clues so keyboard
-   focus and pointer selection can never shift the neighboring tiles. */
+/* Permanent upgrades. Keep the wallet, exit and receipt outside the scrolling rows. */
 #openUpgrades{width:auto;padding:0 .76em;gap:.55em;letter-spacing:.09em;color:var(--gold);border-color:#ffcf7899}
-#upgradesPanel{color:var(--ivory);width:min(51em,95vw);max-height:96vh;overflow:auto;font-size:clamp(14px,min(2.58vh,1.84vw),24px);padding:1.45em 1.8em 1.8em;background:linear-gradient(135deg,#113244,#061622 75%);border:1px solid #edc985b3;box-shadow:0 .8em 2em #0009,inset 0 0 0 .25em #071622}
-#upgradesPanel::backdrop{background:#020d18c9;backdrop-filter:blur(4px)}
-#upgradesPanel header{display:flex;align-items:center;gap:1.5em}
-#upgradesPanel h2{font-size:2.1em}
-#closeUpgrades{margin:0 0 0 auto}
-#upgradeCount{color:var(--mint);letter-spacing:.07em;text-transform:uppercase}
-#upgradesInfo{border-top:1px solid #ffcf7859;margin:.8em 0 1.15em;padding-top:.8em;color:#d2e4ea;letter-spacing:.016em}
-#upgradeWarning:not(:empty){color:var(--gold);margin-bottom:.7em}
-.findRow{display:grid;grid-template-columns:repeat(4,1fr);gap:.72em}
-#questFinds{grid-template-columns:repeat(3,1fr);margin-top:.72em}
-.findRow button{position:relative;flex-direction:column;min-width:0;height:11.2em;gap:.42em;padding:.5em .78em;background:linear-gradient(150deg,#091e2b,#030e19);border:1px solid #557180;letter-spacing:normal;text-transform:none;text-wrap:balance;line-height:1.16}
-.findRow i{display:grid;place-items:center;color:#b2ccd2;font:1.65em cin,serif;width:1.8em;height:1.8em;border:1px solid #7f9fa777;border-radius:50%;background:#051422}
-.findRow b{font-size:1.12em}
-.findRow small{font-size:.81em;letter-spacing:.1em;margin:0;color:#b2ccd2}
-.findRow span{color:#dae9ec;font-size:.96em}
-.findRow .sealed span,.findRow .sealed:is(:focus,:hover) b{display:none}
-.findRow .sealed:is(:focus,:hover) span{display:block;color:var(--ivory)}
-.findRow .sealed:is(:focus,:hover) i{font-size:1.32em;color:var(--gold);border-color:currentColor}
-.findRow .found{background:radial-gradient(ellipse at 50% 0%,#15515a,#0a2935 62%,#061b28);border-color:#6cd2c3ab}
-.findRow .found i{font-size:1.3em;color:var(--gold);border:1px solid #ffcf7880}
-.findRow .found small{color:var(--mint)}
-.findRow :is(button:focus,button:hover){border-color:var(--gold);box-shadow:inset 0 0 1.6em #ffcc610e}
-#openUpgrades:focus-visible{outline:2px solid var(--gold);outline-offset:0}
-#upgradesPanel :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#openUpgrades:focus{outline:2px solid var(--gold);outline-offset:1px}
 #upgradeNotice{color:var(--ivory);border-left:2px solid var(--gold)}
-@media(max-height:510px),(max-width:740px){
- #upgradesPanel{padding:.9em 1em 1em;font-size:clamp(13px,min(3.55vh,2vw),16px)}
- #upgradesPanel h2{font-size:1.62em}
- #upgradesPanel .eyebrow{display:none}
- #upgradesInfo{margin:.35em 0 .68em;padding-top:.45em}
- #closeUpgrades{padding:.45em .1em}
- .findRow button{height:9.25em;padding:.25em .46em;gap:.24em}
- .findRow .found i,.findRow .sealed:is(:focus,:hover) i{font-size:1em}
+#upgradesPanel,#rankPanel{
+ color:var(--ivory);width:min(59em,96vw);max-width:96vw;max-height:96vh;
+ font-size:clamp(14px,min(2.66vh,1.64vw),26px);font-variant-numeric:tabular-nums;
+ padding:1.2em 1.55em 1em;background:linear-gradient(135deg,#123547,#061622 75%);
+ border:1px solid #edc985bd;box-shadow:0 .8em 2em #0009,inset 0 0 0 .25em #071622
 }
-@media(max-width:599px){
- #upgradesPanel header{gap:.75em;flex-wrap:wrap}
+#upgradesPanel::backdrop{background:#020d18c9;backdrop-filter:blur(4px)}
+#upgradesPanel[open]{display:flex;flex-direction:column}
+#upgradesPanel header,#upgradesInfo,#rankCost,#rankPanel footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+#upgradesPanel header{gap:1.35em;padding-bottom:.38em}
+#upgradesPanel h2{font-size:1.94em;line-height:1.08}
+#upgradesTitle span{display:block;font:.42em bar,sans-serif;letter-spacing:.2em;color:var(--gold)}
+#upgradeCount{color:var(--mint);letter-spacing:.06em;text-transform:uppercase}
+#upgradeBalance{margin-left:auto;color:var(--gold);font-size:1.33em;overflow-wrap:anywhere}
+#closeUpgrades{margin:0;padding:.55em .15em .55em 1.4em;border-left:1px solid #ffcf7866}
+#upgradeGrid{overflow:auto;overscroll-behavior:contain;padding:5px;margin:-5px;scrollbar-color:#ddbd85 #061925;scrollbar-width:thin}
+#upgradeGrid h3{display:flex;align-items:center;gap:.8em;margin:.74em 0 .55em;color:var(--gold);font:normal .9em bar,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#upgradeGrid h3:after{content:'';height:1px;background:linear-gradient(90deg,#ffcf7877,#ffcf7826);flex:1}
+.findRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em}
+.primaryRules{color:#d5e5eb;line-height:1.35;margin:1em 0}
+.primaryFinds,#questFinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.findRow button{
+ --inset:.78em;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ min-width:0;min-height:10.55em;gap:.35em;padding:.74em var(--inset) 0;
+ text-transform:none;text-align:left;letter-spacing:normal;line-height:1.2;scroll-margin:5px;
+ background:linear-gradient(145deg,#144052,#092633 75%);border:1px solid #599295
+}
+.trackTitle{display:flex;align-items:center;gap:.52em;font-size:1.11em}
+.trackTitle i{flex:none;display:grid;place-items:center;width:1.94em;height:1.94em;border-radius:50%;background:#041522;color:var(--gold);border:1px solid #ffcf7891;font:1em cin,serif}
+.trackTitle svg{width:1.33em;height:1.33em}
+.findRow small,.trackLine,.findRow strong{display:flex;align-items:center;justify-content:space-between;gap:.22em}
+.findRow small{margin:0;color:var(--mint);letter-spacing:.055em;font-size:.84em}
+.findRow small span{color:#dfedf1;letter-spacing:.034em}
+.trackBar{height:3px;background:linear-gradient(to right,var(--mint) var(--fill),#041821 var(--fill))}
+.trackLine span{color:#b5d1d9}
+.trackLine+.trackLine{color:var(--mint)}
+.findRow strong{margin:auto calc(-1 * var(--inset)) 0;padding:.42em var(--inset);background:#0319279c;color:#fbd2ab}
+.findRow strong b{color:var(--ivory);white-space:nowrap}
+.findRow .ready strong{background:#80f2e4;color:#04222a}
+.findRow .ready strong b{color:inherit}
+.findRow .maxed{background:linear-gradient(145deg,#324246,#112530);border-color:#dec28f}
+.maxed small,.maxed strong{color:var(--gold)}
+.maxed .trackBar{background:var(--gold)}
+.maxed .trackLine{margin-block:auto}
+.maxed strong{justify-content:center}
+.findRow .sealed{background:linear-gradient(145deg,#091e2b,#030e19);border-color:#446271}
+.sealed .trackTitle i{color:#c2d6dd;border-color:#96b8c580}
+.findRow .sealed small{color:#b5d1d9;border-bottom:1px dashed #64818c;padding-bottom:.42em}
+.clue{margin:auto 0;padding-bottom:.56em;color:#d5e5eb;text-wrap:pretty;line-height:1.3}
+.findRow button:hover{border-color:var(--gold);filter:brightness(1.15)}
+#upgradesPanel button:focus,#rankPanel button:focus{outline:2px solid var(--gold);outline-offset:2px}
+.findRow button:focus{border-color:var(--gold);box-shadow:inset 4px 0 var(--gold)}
+#upgradesPanel footer{padding-top:.9em}
+#upgradesInfo{color:#d3e5ea}
+#upgradesInfo kbd{font-size:.89em}
+#upgradeWarning:not(:empty){color:var(--gold);text-align:center}
+#upgradeWarning:not(:empty)+#upgradesInfo{display:none}
+
+#rankPanel{width:min(33em,96vw);padding:1.6em;font-size:clamp(15px,min(2.8vh,2.8vw),26px);overflow:auto}
+#rankPanel::backdrop{background:#020d18d9}
+#rankPanel h2{font-size:1.64em}
+.rankEffects{display:flex;gap:1em;margin:.98em 0;padding:.72em .8em;background:#041a26}
+.rankEffects div{flex:1}
+.rankEffects small{display:block;color:#c0d7df;letter-spacing:.07em}
+.rankEffects div:nth-child(2),.rankEffects div:nth-child(2) small{color:var(--mint)}
+#rankDetails p{font-size:1em;line-height:1.32;margin:.72em 0 .95em;color:#e3edf0}
+#rankCost{padding:.85em 0;border-top:1px solid #ffcf7866;overflow-wrap:anywhere}
+#rankCost strong{color:var(--gold)}
+#rankPanel button{margin:0;letter-spacing:.055em;scroll-margin:6px}
+#rankPanel .gold{width:auto;padding:0 1em;justify-content:center;transform:none}
+#buyRank kbd{margin-left:.8em;background:transparent;color:inherit;border-color:currentColor}
+#buyRank:not(:focus) kbd{visibility:hidden}
+#rankPanel .gold:focus{clip-path:none;outline-color:var(--mint)}
+@media(max-width:940px),(max-height:600px){
+ #upgradesPanel{padding:.86em 1em}
+ #upgradesPanel h2{font-size:1.6em}
+ #upgradesPanel header{gap:1em}
+ .findRow{gap:.68em}
+ .findRow button{--inset:.55em;padding-top:.5em;min-height:9.6em;gap:.26em}
+ .trackTitle{font-size:1.04em;gap:.35em}
+ .trackTitle i{width:1.7em;height:1.7em}
+ .findRow small{letter-spacing:.025em}
+ #upgradesPanel footer{padding-top:.6em}
+}
+@media(max-height:470px){
+ #upgradesPanel{padding:.46em .8em}
+ #upgradesPanel header{padding:0}
  #upgradesPanel h2{font-size:1.38em}
- .findRow,#questFinds{grid-template-columns:repeat(2,1fr)}
- #questFinds button:last-child{grid-column:1/-1}
- .findRow button{height:10.4em}
+ #upgradesTitle span{display:inline;font:.98em cin,serif;letter-spacing:inherit;color:inherit}
+ #upgradeBalance{font-size:1.1em}
+ #upgradeGrid h3{font-size:.84em;margin:.32em 0}
+ .findRow button{min-height:8.25em;gap:.18em;padding-top:.35em}
+ .trackTitle{font-size:1em}
+ .trackTitle i{width:1.52em;height:1.52em}
+ .trackTitle svg{width:1.1em;height:1.1em}
+ .findRow strong{padding-block:.28em}
+ #upgradesPanel footer{padding-top:.36em}
+ #closeUpgrades{padding-block:.3em}
+ #rankPanel{padding:.86em 1.15em}
+ #rankPanel h2{font-size:1.38em}
+ #rankDetails p,#rankDetails .rankEffects{margin:.5em 0}
+ #rankCost{padding:.6em 0}
+}
+@media(max-width:770px){
+ .findRow button{--inset:.44em}
+ .trackTitle{font-size:1em}
+ .findRow small{font-size:12px;letter-spacing:0}
+ .findRow strong{font-size:.96em}
+}
+@media(min-width:620px) and (max-width:710px){
+ #pickupFinds .trackTitle{min-height:2.4em}
+ #upgradesPanel header{gap:.64em}
+ #closeUpgrades{padding-left:.72em}
+}
+@media(max-height:500px) and (min-aspect-ratio:3/2){
+ body[data-state=select] #openUpgrades{font-size:clamp(11px,3vh,14px);height:1.72em}
+}
+@media(max-width:700px) and (max-aspect-ratio:1/1){
+ body[data-state=select] #openUpgrades{position:fixed;top:calc(2vh + 4.8vw);right:var(--pad);font-size:15px}
+}
+@media(max-width:619px){
+ #upgradesPanel{padding:.8em;font-size:clamp(14px,3.95vw,18px)}
+ #upgradesPanel header{display:grid;grid-template-columns:1fr minmax(auto,52%);gap:.35em}
+ #upgradesPanel h2{font-size:1.29em;grid-column:1/-1;grid-row:1;padding-right:4.4em}
+ #upgradesTitle span{display:inline;font:inherit;letter-spacing:inherit;color:inherit}
+ #closeUpgrades{grid-column:2;grid-row:1;padding:.55em 0;border:0;justify-self:end}
+ #upgradeBalance{font-size:1.08em;text-align:right}
+ #upgradeCount{font-size:.9em;letter-spacing:.02em}
+ .findRow,.primaryFinds,#questFinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .findRow button{min-height:10em}
+ .trackTitle{min-height:2.4em}
+ .findRow small{font-size:.86em}
+ .findRow small,.findRow strong,.trackLine{flex-wrap:wrap}
+ #upgradesInfo{justify-content:center;row-gap:.3em;text-align:center}
+ #upgradeHelp{flex-basis:100%;min-height:2.4em;align-content:center;text-wrap:balance}
+}
+@media(max-width:460px){
+ #buyRank kbd{display:none}
+ #rankPanel{padding:1em}
+ #rankPanel h2{font-size:1.36em}
+ .rankEffects{flex-direction:column;gap:.42em;margin:.72em 0}
+ .rankEffects div{display:flex;align-items:center;justify-content:space-between;gap:.35em}
+ .rankEffects small{margin:0}
+ #rankCost{justify-content:space-between}
+ #rankPanel .gold{padding:0 .64em;font-size:1em}
+}
+@media(max-width:359px){
+ #upgradesPanel{padding:.65em}
+ #upgradesPanel h2{font-size:1.12em;padding-right:4.8em}
+ .findRow{gap:.6em}
+ .findRow small{font-size:12px}
+ .trackLine,.findRow strong{font-size:13px}
+}
+@media(max-width:619px) and (max-height:470px){
+ #upgradesPanel{font-size:clamp(14px,4vh,16px);padding-block:.54em}
+ .findRow button{min-height:9.2em}
+ #upgradesPanel header{padding-bottom:.45em}
 }
 
-/* Permanent ranks use the existing two discovery rows. */
-#upgradeBalance{color:var(--gold);margin-right:1em;display:inline-block;font-variant-numeric:tabular-nums}
-.findRow .found{gap:.24em;padding:.38em}
-.findRow .found i{font-size:1.15em}
-.findRow .found strong{color:var(--gold);font-size:.98em}
-.findRow .short strong{color:#d4c3ae}
-.findRow .found span{font-size:.93em}
-#rankPanel{width:min(28em,94vw);max-height:96vh;padding:1.6em;color:var(--ivory);border:1px solid #edc985b3;background:linear-gradient(135deg,#113244,#061622 75%);font-size:clamp(15px,2.7vh,24px)}
-#rankPanel::backdrop{background:#020d18d9}
-#rankPanel h2{font-size:1.6em}
-#rankDetails{margin:.85em 0;line-height:1.35}
-#rankDetails strong{color:var(--mint)}
-#rankDetails p{font-size:1em;margin:.65em 0}
-#rankCost{border-top:1px solid #ffcf7859;padding:.75em 0;color:var(--gold)}
-#rankPanel footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6em}
-#rankPanel button{margin:0;letter-spacing:.06em}
-#rankPanel .gold{width:auto;padding:0 1em;justify-content:center}
-#rankPanel :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-#rankPanel .gold:focus-visible{clip-path:none}
-@media(max-height:510px),(max-width:740px){
- .findRow .found{gap:.15em;padding:.15em}
- .findRow .found i{font-size:.95em}
- #rankPanel{padding:.9em 1.15em}
-}
-@media(max-width:599px){
- #upgradeBalance{display:block;margin-bottom:.3em}
- .findRow .found strong{font-size:.91em}
+/* Long primary conditions scroll independently of the price and controls. */
+#rankPanel.primaryReview[open]{display:flex;flex-direction:column}
+.primaryReview #rankDetails{overflow:auto;overscroll-behavior:contain;scrollbar-color:#ddbd85 #061925}
+.primaryReview #rankDetails .rankEffects{margin-top:.4em}
+.primaryReview #rankTitle{margin-bottom:.15em}
+@media(max-height:410px){
+ #rankPanel.primaryReview{padding:.68em 1em}
+ .primaryReview #rankCost{padding:.38em 0}
+ .primaryReview .rankEffects{gap:.18em;padding:.32em .6em}
+ .primaryReview .eyebrow{font-size:.74em}
 }
 </style>
 <!--
@@ -771,26 +872,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <button class="icon" id="sound" aria-label="Mute sound" aria-keyshortcuts="M" title="Sound (M)"><svg><use href="#volume"/></svg></button>
   <button class="icon" id="screen" aria-label="Fullscreen" title="Fullscreen"><svg><use href="#expand"/></svg></button>
 </div>
-<dialog id="upgradesPanel" aria-labelledby="upgradesTitle" aria-describedby="upgradesInfo">
+<dialog id="upgradesPanel" aria-labelledby="upgradesTitle" aria-describedby="upgradeCount upgradeBalance upgradesInfo">
   <header>
-    <div><div class="eyebrow">Minotaur Labyrinth</div><h2 id="upgradesTitle">Upgrades</h2></div>
+    <h2 id="upgradesTitle"><span>Permanent</span> Upgrades</h2>
     <strong id="upgradeCount" role="status"></strong>
+    <strong id="upgradeBalance"></strong>
     <button class="text" id="closeUpgrades" aria-keyshortcuts="Escape U">Close <kbd>Esc</kbd></button>
   </header>
-  <div id="upgradesInfo"><strong id="upgradeBalance"></strong>
-    <span id="upgradeHelp">Focus a locked tile for a clue.</span> Select a find to review a permanent rank.
+  <div id="upgradeGrid">
+    <h3 id="findHeading">World finds</h3>
+    <div class="findRow" id="pickupFinds" role="group" aria-labelledby="findHeading"></div>
+    <h3 id="questHeadingShop">Quests</h3>
+    <div class="findRow" id="questFinds" role="group" aria-labelledby="questHeadingShop"></div>
+    <p class="primaryRules">Earn both goals in either order. Perform each feat in one arena visit. Kills go to the last primary to hit a foe within 5 s of defeat. Bank kills on defeat or portal entry. For a clear, take that primary through the portal with 10+ kills on this floor. Bosses and copies don’t count. Full draw starts at 96%.</p>
+    <h3 id="tideHeading">Longbow</h3>
+    <div class="findRow primaryFinds" id="tideFinds" role="group" aria-labelledby="tideHeading"></div>
+    <h3 id="sunHeading">Sword &amp; shield</h3>
+    <div class="findRow primaryFinds" id="sunFinds" role="group" aria-labelledby="sunHeading"></div>
+    <h3 id="veilHeading">Chakram</h3>
+    <div class="findRow primaryFinds" id="veilFinds" role="group" aria-labelledby="veilHeading"></div>
+    <h3 id="cobraHeading">Cobra</h3>
+    <div class="findRow primaryFinds" id="cobraFinds" role="group" aria-labelledby="cobraHeading"></div>
   </div>
-  <div id="upgradeWarning" role="status"></div>
-  <div class="findRow" id="pickupFinds" role="group" aria-label="World finds"></div>
-  <div class="findRow" id="questFinds" role="group" aria-label="Completed quests"></div>
+  <footer>
+    <div id="upgradeWarning" role="status" aria-atomic="true"></div>
+    <div id="upgradesInfo"><span id="upgradeHelp">Bank XP on defeat or portal exit.</span>
+      <span><kbd>← ↑ ↓ →</kbd> Move <span id="reviewHint">&nbsp; <kbd>Enter</kbd> Review</span></span>
+    </div>
+  </footer>
 </dialog>
 <dialog id="rankPanel" aria-labelledby="rankTitle" aria-describedby="rankDetails rankCost">
-  <div class="eyebrow">Permanent upgrade</div>
+  <div class="eyebrow">Permanent · Applies from next run</div>
   <h2 id="rankTitle"></h2>
   <div id="rankDetails"></div>
   <div id="rankCost"></div>
   <footer>
-    <button class="text" id="cancelRank">Back <kbd>Esc</kbd></button>
+    <button class="text" id="cancelRank" aria-keyshortcuts="Escape">Cancel <kbd>Esc</kbd></button>
     <button class="gold" id="buyRank"></button>
   </footer>
 </dialog>
@@ -5597,8 +5714,14 @@ function walk(o,dt,keys,pressed,signal){
   v.clampLength(0,o.grapple?24:o.flight>0?16:11.8)
   dx=v.x*dt;dz=v.z*dt
  }
+ const retreat=o===player&&f<0&&!dash&&!o.sliding&&!o.ride&&!o.wing&&!o.grapple&&!o.flight?o.pos.clone():null
  const prev=o.ground,x=o.pos.x+dx,z=o.pos.z+dz
  const fall=resolve(o,dx,dz,.32,short?1.17:1.8,dt)
+ if(o===player){
+  o.retreat=retreat?retreat.subVectors(o.pos,retreat).setY(0):null
+  if(o.ground)o.takeoff=null
+  else if(!o.takeoff)o.takeoff={used:false}
+ }
  if(dash){
   const blocked=Math.abs(o.pos.x-x)+Math.abs(o.pos.z-z)>.00001
   dash.left=blocked?0:tickDown(dash.left,dt)
@@ -6438,6 +6561,7 @@ function trackCourt(dt=0){
    enterTrialPiece(dest)
    run.strideArena=null
    r.current=dest
+   run.visit=null
    if(dest.type==='arena')forgetCourts(r,dest)
    extendRoute(r,dest.ordinal+3)
    showVicinity(r)
@@ -12869,6 +12993,7 @@ function steamBurst(g,finisher,borrowed=false){
 
 function spendPoison(s){
  const count=s.stacks
+ s.globDose=s.vessels=null
  s.stacks=s.venom=s.poisonTick=0
  return count
 }
@@ -12878,7 +13003,7 @@ function spendPoison(s){
 function applyPoison(g,stacks=1,onKill=null,fromSmoke=false,borrowed=false){
  if(!valid(g)||run.map&&g.status.petrified)return
  const s=g.status
- if(!s.venom)s.poisonTick=1
+ if(!s.venom){s.poisonTick=1;s.vessels=null}
  s.stacks=Math.min(6,s.stacks+stacks)
  s.venom=boosted('venom')?7:5
  if(run.map&&s.fire)blightBurst(g,onKill,fromSmoke,borrowed)
@@ -13195,9 +13320,12 @@ function tickStatus(g,dt){
  if(s.venom&&!g.dead&&!(run.map&&s.petrified)){
   if(!(s.poisonTick=tickDown(s.poisonTick,rapid?dt*2:dt))){
    s.poisonTick=1
-   damageEnemy(g,magicStatus(g,5*s.stacks),up(g,g.center),false,null,true,null,false,'poison')
+   if(s.globDose&&activeOpponent(g))s.globDose.ticks++
+   const flat=s.vessels&&activeOpponent(g)?s.vessels.damage:0
+   if(s.vessels&&!--s.vessels.remaining)s.vessels=null
+   damageEnemy(g,magicStatus(g,5*s.stacks),up(g,g.center),false,null,true,null,false,'poison',false,undefined,flat)
   }
-  if(!(s.venom=tickDown(s.venom,dt)))s.stacks=0
+  if(!(s.venom=tickDown(s.venom,dt))){s.stacks=0;s.globDose=s.vessels=null}
  }
 }
 
@@ -13760,20 +13888,23 @@ function storeStoneHit(g,damage,point,periodic,onKill,legacy=damage){
  s.stored+=damage
  if(!periodic){spark(point,0xeadbca,5);play('stick',point,.55)}
 }
-function damageEnemy(g,damage,point,crit,direction,periodic,onKill=null,scaled=false,credit='other',secondary=false,legacy){
+function damageEnemy(g,damage,point,crit,direction,periodic,onKill=null,scaled=false,credit='other',secondary=false,legacy,flat=0){
  if(!valid(g)||g.encounterToken&&(mode!=='play'||run.encounter?.boss!==g))return
  const s=g.status
  // Deferred hits and releases keep their original multiplier.
  if(!scaled)damage=Math.round(damage*manyHeaded(s))
  if(g.move==='link'&&!periodic&&!secondary&&damage>0)clearAction(g)
- if(g.ward)damage=wardDamage(g,damage)
+ // One Poison tick and one ward rounding. Only the ordinary portion
+ // earns charge. The flat part never enters status or growth scaling.
+ const chargeable=g.ward?wardDamage(g,damage):damage
+ damage=flat?(g.ward?wardedAmount(damage+flat):damage+flat):chargeable
  if(s.petrified){
   // Redirected attacks and other bursts can also finish a statue.
   storeStoneHit(g,damage,point,periodic,onKill,legacy)
   if(run.map&&s.stored>=g.life)releaseStone(g,true)
   return
  }
- run.damage+=Math.min(g.life,damage);if(!secondary)charge(Math.min(g.life,damage)*.096)
+ run.damage+=Math.min(g.life,damage);if(!secondary)charge(Math.min(g.life,chargeable)*.096)
  g.life-=damage
  if(periodic&&g.life>0){
   showDamage(g,damage,false,false)
@@ -13783,7 +13914,7 @@ function damageEnemy(g,damage,point,crit,direction,periodic,onKill=null,scaled=f
  play(g.life<=0?'kill':'hit',g.pos,g.life<=0?.96:.76);spark(point,crit?0xffeb98:player.color,g.life<=0?17:6)
  if(g.life<=0){
  g.credit=credit;g.dead=.001;run.kills++
- if(run.map)creditQuestDefeat(g)
+ if(run.map){creditPrimaryDefeat(g);creditQuestDefeat(g)}
  const recovery=run.recovery&&claimRecovery(g)
  clearRoster(g)
  if(g.encounterToken)fellWarden(g)
@@ -13874,6 +14005,7 @@ function openGate(kind){
 function readyDraw(){
  const p=player
  if(mode!=='play'||p.id!=='tide'||p.nock>0||p.draw>0)return
+ p.earlyDraw=p.ground||p.vy>0
  p.draw=.025;play('draw')
 }
 function magicOrb(c,r=.14){
@@ -13891,7 +14023,9 @@ function arrow(from,dir,power,damage,echo=false,element=null){
  m.quaternion.setFromUnitVectors(heading,dir)
  let pos=from.clone();m.position.copy(pos);runRoot.add(m)
  const v=dir.clone().multiplyScalar((33+38*power)*shotSpeed(infusion))
- shots.push({m,pos,v,life:1.82,enemy:false,damage:echoDamage(damage,echo),power,echo,element,infusion,trail:0})
+ const shot={m,pos,v,life:1.82,enemy:false,damage:echoDamage(damage,echo),power,echo,element,infusion,trail:0}
+ beginWeaponAction(shot,'tide')
+ shots.push(shot)
 }
 function shoot(){
  let p=player
@@ -14077,6 +14211,7 @@ function projectiles(dt){
  primaryHit(victim,s.damage,old,old.y>victim.pos.y+victim.height*.8,dir,s.infusion,s.element,s.power>=.96,s.carried,s)
  if(full)heal(4)
  if(s.infusion==='water'&&!s.pierced){s.pierced=victim;continue}
+ releasePattern(s.technique)
  }else if(impact?.box?.containerOwner!=null){
   if(shootContainer(s,struckContainer(impact.box),old))continue
  }
@@ -14242,6 +14377,7 @@ function enemies(dt){
  }
  for(let g of guards){
  if(mode!=='play')return
+ g.approaching=false
  pushEnemy(g,dt)
  g.flinch=Math.max(0,g.flinch-dt/.19)
  const step=pace*statusSpeed(g)
@@ -14331,6 +14467,8 @@ function enemies(dt){
  // Finish braking before pursuing again.
  }else if(g.sirenStep&&g.ground){
  moving=sidestepSiren(g,step)
+ }else if(combatTick()<g.pinUntil){
+ // Only ordinary pursuit is pinned. Committed actions and forced motion still run.
  }else if(!canAim||across>(sword||g.kind==='bull'?1.35:g.kind==='keeper'?3.8:boss?4.5:8.25)){
  let route=toward.clone()
  if(!blind){
@@ -14343,7 +14481,9 @@ function enemies(dt){
  let speed=g.speed*(wading(g)?wadeSpeed:1)*(1+run.wave*.026)*(g.hit?.21:1)
  route.normalize().multiplyScalar(speed*step)
  if(run.map&&!g.seen)g.root.rotation.y=Math.atan2(route.x,route.z)
+ const x=g.pos.x,z=g.pos.z
  resolve(g,route.x,route.z,g.body,g.height,step)
+ g.approaching=!blind&&(g.pos.x-x)*delta.x+(g.pos.z-z)*delta.z>0
  g.phase+=speed*step*3.2;moving=1;g.travel+=step
  if(g.travel>1){
  let blocked=g.pos.distanceTo(g.stuckTest)<.64
@@ -14723,11 +14863,12 @@ function linkable(g,ally){
  const from=up(g,g.center),to=up(ally,ally.center)
  return rayWorld(from,to)===1&&!steamBlocks(from,to)
 }
+const wardedAmount=damage=>damage>0?Math.max(1,Math.round(damage*.65)):damage
 function wardDamage(g,damage){
  if(!g.ward)return damage
  if(g.ward.action?.ally!==g||g.ward.wind){g.ward=null;return damage}
  if(!linkable(g.ward,g)){clearAction(g.ward);return damage}
- return damage>0?Math.max(1,Math.round(damage*.65)):damage
+ return wardedAmount(damage)
 }
 function onShoal(zone,target){
  const p=target.pos
@@ -15308,6 +15449,10 @@ function resolvePatterns(c,patterns){
   if(!t||used.has(t)||used.size>=8||!left)return
   const damage=Math.min(left,Math.floor(body*percent/100))
   left-=damage;used.add(t)
+  if(c.technique){
+   c.technique.extra.add(t)
+   c.technique.spent+=damage
+  }
   const hit=()=>{
    if(!valid(t)||t.status.petrified)return
    const point=up(t,t.center)
@@ -15444,6 +15589,278 @@ function finishContact(c){
 
 </script>
 <script>
+// Store the owner on the original, even if another weapon is equipped by
+// impact. A visit ends at every crossing or swap, including a return trip.
+const combatTick=()=>Math.round(run.time*120)
+function activeOpponent(g){
+ return g&&run.map&&mode==='play'&&run.phase==='fight'&&
+  guards.includes(g)&&!controlBoss(g)&&!g.staged&&!g.crossing&&g.arrival<=0
+}
+function creditPrimaryDefeat(g){
+ const tag=g.primaryTag
+ if(!tag||!activeOpponent(g)||combatTick()-tag.tick>600||g.primaryCounted)return
+ g.primaryCounted=true
+ run.primaryKills[tag.owner]=(run.primaryKills[tag.owner]||0)+1
+}
+function weaponVisit(){
+ const room=run.route.current
+ if(room!==run.visit?.room||player.id!==run.visit?.owner){
+  run.visit={room,owner:player.id,blocks:new Set(),hosts:new Set()}
+ }
+ return run.visit
+}
+function sameWeaponVisit(v){
+ return v===run.visit&&v.owner===player.id&&v.room===run.route.current&&insideArena(v.room,player.pos)
+}
+function inVisit(v,g){
+ return sameWeaponVisit(v)&&v.room.type==='arena'&&(!g||insideArena(v.room,g.pos))
+}
+function beginWeaponAction(a,owner){
+ if(a.echo||!run.map||player.id!==owner)return
+ const v=weaponVisit()
+ const t=a.technique={owner,visit:v,started:inVisit(v),
+  power:player.power,native:new Set(),extra:new Set(),spent:0}
+ if(owner==='tide'){
+  t.y=player.pos.y
+  t.falling=player.vy<0
+  t.air=player.takeoff
+  t.drewEarly=player.earlyDraw
+  t.hits=new Map()
+  t.previous=v.quick
+  v.quick=a.power<.96?t:null
+  if(v.quick)t.previous=null
+ }else if(owner==='sun'){
+  t.parry=a.counter?v.parry:null
+  v.parry=v.pair=null
+  if(a.counter||a.combo===1)v.combo=null
+ }else if(owner==='veil'){
+  t.launch=player.pos.clone()
+  t.side=new V(a.dir.z,0,-a.dir.x).normalize()
+  t.out=new Set()
+  t.targets=new Set()
+ }else if(owner==='cobra'){
+  t.peak=a.pos.y+Math.max(0,a.v.y)**2/(2*cobraTuning.gravity)
+ }
+}
+function successfulGuard(p,g,perfect){
+ const v=weaponVisit(),now=combatTick()
+ v.parry=null
+ if(v.combo)v.combo.target=null
+ if(!activeOpponent(g)||!valid(g)||!inVisit(v,g))return
+ if(perfect)v.parry={g,tick:now}
+ if(v.blocks.size<2)v.blocks.add(g)
+ if(v.blocks.size>=2)confirmPrimaryFeat('sun-rally')
+ const pair=v.pair,refund=run.permanent['sun-rally']
+ v.pair=p.broken?null:{g,tick:now}
+ if(!p.broken&&refund&&pair&&pair.g!==g&&now-pair.tick<=240&&!(now<p.rallyReady)){
+  p.shield=Math.min(1,p.shield+refund/100)
+  p.rallyReady=now+720
+  v.pair=null
+ }
+}
+function guardRaised(){
+ const v=weaponVisit()
+ if(v.combo)v.combo.target=null
+ if(player.sun.attack?.technique)player.sun.attack.technique.guard=true
+}
+function primaryContact(c,point,dir){
+ if(!c)return
+ const {g,attack:a,body,first}=c,t=a.technique
+ if(!t||body<=0||!activeOpponent(g))return
+ // This precedes the elemental and stored-hit lethal paths. A Keeper's
+ // protection preserves at least one point on any positive original hit.
+ const now=combatTick()
+ g.primaryTag={owner:t.owner,tick:now}
+ t.native.add(g)
+ const v=t.visit,p=player,paid=run.permanent
+ if(!t.started||!inVisit(v,g))return
+ c.technique=t
+ const away=g.pos.clone().sub(p.pos).setY(0)
+ if(t.owner==='tide'){
+  const full=a.power>=.96,prev=t.previous
+  t.hits.set(g,now)
+  if(p.retreat?.dot(away)<0&&g.approaching){
+   confirmPrimaryFeat('tide-stake')
+   if(!full&&!g.elite&&away.length()<=7&&!c.statue&&!(now<g.pinReady))c.pin=paid['tide-stake']
+  }
+  if(full&&prev?.hits.has(g)){
+   confirmPrimaryFeat('tide-stitch')
+   if(first&&prev.first===g&&now-prev.hits.get(g)<=216&&paid['tide-stitch'])
+    t.pattern={key:'tide-stitch',body}
+  }
+  if(first)t.first=g
+  if(t.pattern){
+   t.pattern.start=point.clone()
+   t.pattern.axis=dir.clone().normalize()
+   t.pattern.floor=c.floor?.y
+  }
+  if(full&&t.falling&&c.floor&&t.y>c.floor.y){
+   confirmPrimaryFeat('tide-balcony')
+   if(first&&t.y-c.floor.y>=.85&&t.drewEarly&&t.air&&!t.air.used&&rayWorld(up(p,p.eye),point)===1){
+    t.air.used=true
+    c.bonus=flatBonus('tide-balcony',body)
+   }
+  }
+ }else if(t.owner==='sun'){
+  if(t.parry){
+   confirmPrimaryFeat('sun-fan')
+   if(first&&t.parry.g===g&&now-t.parry.tick<=180&&paid['sun-fan'])
+    t.pattern={key:'sun-fan',body,start:g.pos.clone(),axis:away.normalize(),floor:c.floor?.y}
+  }
+  if(!a.counter&&a.sweeping&&first){
+   const combo=v.combo
+   if(a.combo===1)v.combo={step:1,target:t.guard?null:g}
+   else if(combo?.step===a.combo-1){
+    combo.step++
+    if(combo.target!==g||t.guard)combo.target=null
+    if(a.combo===3){
+     confirmPrimaryFeat('sun-oath')
+     if(combo.target)c.bonus=flatBonus('sun-oath',body)
+    }
+   }else v.combo=null
+  }
+ }else if(t.owner==='veil'){
+  t.targets.add(g)
+  if(t.targets.size>=3)confirmPrimaryFeat('veil-harvest')
+  if(!a.back)t.out.add(g)
+  else if(!t.clipped)confirmPrimaryFeat('veil-empty')
+  else if(t.out.has(g)){
+   confirmPrimaryFeat('veil-cross')
+   if(!t.crossed){
+    t.crossed=true
+    if(Math.abs(p.pos.clone().sub(t.launch).dot(t.side))>=3)c.bonus=flatBonus('veil-cross',body)
+   }
+  }
+ }else if(t.owner==='cobra'){
+  if(a.v.y<0){
+   confirmPrimaryFeat('cobra-fall')
+   if(first&&t.peak-point.y>=1.5&&paid['cobra-fall'])
+    t.pattern={key:'cobra-fall',body,start:g.pos.clone(),floor:c.floor?.y}
+  }
+  const dose=g.status.globDose
+  if(dose?.visit===v&&dose.ticks>=2&&g.status.venom){
+   confirmPrimaryFeat('cobra-blood')
+   c.bonus=flatBonus('cobra-blood',body)
+  }
+  g.status.globDose=null
+ }
+}
+function globRecipient(c){
+ const {g,technique:t}=c,v=t.visit,s=g.status
+ if(c.statue||!valid(g)||!s.venom||!s.stacks||s.petrified)return
+ s.globDose={visit:v,ticks:0}
+ if(v.hosts.size<3)v.hosts.add(g)
+ if(v.hosts.size>=3)confirmPrimaryFeat('cobra-three')
+ const damage=run.permanent['cobra-three']
+ if(!damage)return
+ // The discovery remembers past recipients. The paid effect counts only
+ // living, still-infected carriers of an original glob from this visit.
+ const carriers=new Set(guards.filter(h=>h.status.globDose?.visit===v&&h.status.venom&&h.status.stacks&&
+  !h.status.petrified&&activeOpponent(h)&&valid(h)&&inVisit(v,h)))
+ if(carriers.size<3)return
+ for(const h of carriers){
+  const rooms=h.vesselsIn??=new Set()
+  if(rooms.has(v.room.id))continue
+  rooms.add(v.room.id)
+  h.status.vessels={damage,remaining:2}
+ }
+}
+function flatBonus(key,body){
+ return Math.min(run.permanent[key],Math.floor(body*primaryByID[key].ceiling/100))
+}
+// Resolve native statuses and room patterns first. Plain damage uses the
+// same lethal edge and Keeper ward, without a second primary hit or charge.
+function paidDamage(t,g,body,flat,extra,kill=null){
+ const amount=Math.min(flat,Math.floor(32*body/10)-t.spent)
+ if(amount<=0||!activeOpponent(g)||!valid(g)||g.status.petrified||!inVisit(t.visit,g))return false
+ if(extra){
+  if(t.extra.size>=7||t.native.has(g)||t.extra.has(g))return false
+  t.extra.add(g)
+ }
+ t.spent+=amount
+ damageEnemy(g,amount,up(g,g.center),false,null,false,kill,true,extra?'upgrade':'primary',true)
+ if(g.dead)g.paidFinisher=t.owner
+ return true
+}
+function afterPrimaryContact(c,kill){
+ const t=c?.technique
+ if(!t)return
+ const {g}=c
+ if(c.pin&&valid(g)&&!g.status.petrified){
+  g.pinUntil=combatTick()+Math.round(c.pin*120)
+  g.pinReady=combatTick()+720
+ }
+ if(c.bonus&&!t.direct&&!c.statue){
+  t.direct=true
+  paidDamage(t,g,c.body,c.bonus,false,kill)
+ }
+ if(t.owner==='cobra'){globRecipient(c);releasePattern(t)}
+}
+function visibleExtra(t,g,from,floor){
+ if(!activeOpponent(g)||!valid(g)||!inVisit(t.visit,g)||g.status.petrified||t.native.has(g)||t.extra.has(g))return false
+ const deck=floorUnder(g),hero=floorUnder(player),end=up(g,g.center)
+ return deck&&hero&&Math.abs(deck.y-floor)<=.45&&Math.abs(deck.y-hero.y)<=.45&&
+  rayWorld(up(player,player.eye),end)===1&&rayWorld(from,end)===1
+}
+function releasePattern(t){
+ const pattern=t?.pattern
+ if(!pattern)return
+ t.pattern=null
+ const {key,body,start,axis,floor}=pattern
+ if(!inVisit(t.visit)||floor==null||Math.abs(floor-(floorUnder(player)?.y??Infinity))>.45)return
+ const line=key==='tide-stitch',fan=key==='sun-fan'
+ const from=line?start:start.clone().add(new V(0,1.1,0))
+ const end=line?from.clone().addScaledVector(axis,9):null
+ const cover=line?rayWorld(from,end):1
+ const list=[]
+ for(const g of guards){
+  if(!visibleExtra(t,g,from,floor))continue
+  let distance=start.distanceTo(g.pos)
+  if(line){
+   const f=contact(from,end,g,g.radius,g.height)
+   if(f>=cover)continue
+   distance=9*f
+  }else if(fan){
+   const d=g.pos.clone().sub(start).setY(0)
+   if(distance>6||d.dot(axis)<Math.SQRT1_2*d.length())continue
+  }else if(distance>3.5)continue
+  list.push({g,distance})
+ }
+ const amount=flatBonus(key,body)
+ let count=3
+ for(const {g} of list.sort((a,b)=>a.distance-b.distance)){
+  if(!count)break
+  if(paidDamage(t,g,body,amount,true))count--
+ }
+}
+// Reserve swept contacts at the wider edge. Wait for the native return
+// to finish so an early graze cannot steal a later full hit or infusion.
+function collectDiscEdge(s,end,width){
+ const t=s.technique
+ if(!t?.edge||!t.started||!inVisit(t.visit)||rayWorld(s.pos,end)<1)return
+ for(const g of guards){
+  if(!valid(g)||t.native.has(g)||t.edge.has(g))continue
+  const f=contact(s.pos,end,g,g.radius+width+t.width,g.height+.16)
+  if(f>1)continue
+  const point=s.pos.clone().lerp(end,f),floor=floorUnder(player)?.y
+  if(rayWorld(up(player,player.eye),point)===1&&visibleExtra(t,g,point,floor))
+   t.edge.set(g,{point,floor,d:s.travel+f*s.pos.distanceTo(end)})
+ }
+}
+function finishDisc(s){
+ const t=s.technique
+ if(!t||!t.started||!inVisit(t.visit))return
+ if(t.edge){
+  const body=Math.round(s.damage*.88/Math.max(1,t.power))
+  for(const [g,{point,floor}] of [...t.edge].sort((a,b)=>a[1].d-b[1].d)){
+   if(visibleExtra(t,g,point,floor)&&rayWorld(up(player,player.eye),point)===1)
+    paidDamage(t,g,body,body,true)
+  }
+ }
+}
+
+</script>
+<script>
 // A fresh run owns its attack state. The cached viewmodels own only the art.
 function resetPrimary(p){
  if(p.id==='cobra')resetCobra(p)
@@ -15467,6 +15884,7 @@ function switchPrimary(p,id){
  clearInput()
  // A Split triggered later must still look like the source that hit.
  for(const s of shots)if(!s.enemy)(s.attack||s).sourcePrimary={id:p.id,color:p.color}
+ run.visit=null
  delete p.sun
  Object.assign(p,{id,h,max,health,color:parseInt(h.color.slice(1),16),
   infusions:[],nock:0,kick:0,recoil:0,ads:0})
@@ -15488,6 +15906,7 @@ function tryGuard(p,source,attacker,damage,legacy=damage){
  p.sun.perfectAt=perfect?run.time:-Infinity
  p.block=1;p.counter=3;p.shield=Math.max(0,p.shield-.34);p.regenDelay=1.1
  if(p.shield<=0)p.broken=2.4
+ successfulGuard(p,attacker,perfect)
  play('guard');charge(8);p.invul=.16
  if(perfect&&p.upgrades?.has('Riposte')&&p.skills.q&&attacker&&valid(attacker)){
   const element=p.skills.q
@@ -15536,6 +15955,7 @@ function usePrimary(p,flow=false){
   // A primed counter replaces the normal third swing, even on hit three.
   const infusion=finisher?p.infusions?.[counter?1:0]:null
   const attack={id:run.shots,time:run.time,duration:p.swingTime,combo:p.combo,counter,infusion,flow}
+  beginWeaponAction(attack,p.id)
   p.sun.attack=attack
   p.sun.chain=held||profile.autoAttack
   later(p.swingTime*.35,()=>sweep(p,attack,mirror))
@@ -15544,6 +15964,7 @@ function usePrimary(p,flow=false){
   p.throwTime=0;p.kick=1;p.nock=.245*p.reload
   const dir=camera.getWorldDirection(new V())
   p.disc=launch('disc',dir,68*p.power)
+  beginWeaponAction(p.disc,p.id)
   if(p.triple&&run.shots%3===0)for(let i of [-1,1])launch('disc',dir.clone().applyAxisAngle(spinUp,i*.21),44*p.power,{echo:true})
   if(p.echo>0)mirrorShots(26,(from,dir)=>launch('disc',dir,44*p.power,{echo:true,from,element:'shadow'}))
   play('disc')
@@ -15569,7 +15990,7 @@ function primaryTick(p,dt){
  if(p.id==='sun'){
   // A break while holding guard must not rearm the spent window.
   if(!aim&&!keys.KeyZ)p.guardAge=0
-  else if(guarding())p.guardAge+=dt
+  else if(guarding()){p.guardAge+=dt;guardRaised()}
   if(!repeating||guarding()||locked)p.sun.chain=false
   const sprint=(keys.ShiftLeft||keys.ShiftRight)&&!p.sliding&&p.ads<.1?clamp(p.vel.length()/7.55):0
   p.sun.sprint=approach(p.sun.sprint,sprint,13,dt)
@@ -15607,6 +16028,7 @@ function sweep(p,attack,mirror){
   const orb=orbContact(camera.position,end,.54)
   if(orb&&orb.fraction<rayWorld(camera.position,end))orb.detonate(infusion)
  }
+ attack.sweeping=true
  for(let g of closest(eye,6)){
   const point=up(g,g.center),d=point.clone().sub(eye)
   if(d.length()>(heavy?3.75:3.15)+g.radius||rayWorld(eye,point)<.998)continue
@@ -15614,8 +16036,9 @@ function sweep(p,attack,mirror){
   if(d.normalize().dot(line)<(heavy?.05:.39))continue
   hit.add(g)
   primaryHit(g,(heavy?114:66)*p.power,point,false,d,infusion,null,heavy,null,attack)
-  if(infusion==='water'&&hit.size===1)waterJet(g,d,114*p.power)
+  if(infusion==='water'&&hit.size===1)waterJet(g,d,114*p.power,attack)
  }
+ attack.sweeping=false
  if(hit.size)run.hits++
  if(heavy){
   launch('crescent',dir,98*p.power,{hit,infusion,heavy,attack})
@@ -15638,7 +16061,7 @@ function waterPush(g,dir){
 }
 // Arcs and discs already pass through every enemy. Extend the first hit
 // with one narrower stream beyond the foe, even at the end of a throw.
-function waterJet(g,dir,damage){
+function waterJet(g,dir,damage,attack){
  const a=up(g,g.center),b=a.clone().addScaledVector(dir.clone().normalize(),5)
  let first=rayWorld(a,b),target=null
  for(const other of guards)if(other!==g&&valid(other)){
@@ -15649,12 +16072,14 @@ function waterJet(g,dir,damage){
  feedPath(a,end,'water',.08)
  beam(a,end,skillColor('water'),.22,.068)
  if(target){
+  attack?.technique?.native.add(target)
   hitEnemy(target,.4*damage,end,false,dir,'water',null,false,null,false,{credit:'primary'})
   waterPush(target,dir)
  }
 }
 function primaryHit(g,damage,point,crit,dir,infusion,element=null,heavyStrike=false,carried=null,attack={}){
  const contact=originalContact(g,attack,damage)
+ primaryContact(contact,point,dir)
  const heavy=infusion==='stone',cloud=infusion==='venom'?venomDeath:null
  // Soak before resolving a meter whose buildup depends on wetness.
  if(carried==='water'&&(infusion==='lightning'||infusion==='stone')){
@@ -15665,6 +16090,7 @@ function primaryHit(g,damage,point,crit,dir,infusion,element=null,heavyStrike=fa
  if(valid(g)&&element&&infusion&&infusion!==element)applyStatus(g,element,damage)
  if(valid(g)&&carried&&(infusion||element)&&carried!==infusion&&carried!==element)applyStatus(g,carried,damage,dir,null,cloud)
  finishContact(contact)
+ afterPrimaryContact(contact,cloud)
  if(!infusion)return
  const color=skillColor(infusion)
  spark(point,color,6)
@@ -15821,6 +16247,7 @@ function magicStep(s,dt){
   const orb=orbContact(s.pos,end,width)
   if(orb)orb.detonate(s.infusion)
  }
+ if(disc&&s.back)collectDiscEdge(s,end,width)
  const contacts=[]
  for(let g of guards)if(valid(g)&&!s.hit.has(g)){
   const f=contact(s.pos,end,g,g.radius+width,g.height+.16)
@@ -15835,7 +16262,7 @@ function magicStep(s,dt){
   if(!s.echo&&!s.scored){run.hits++;s.scored=true}
   const dir=destination.clone().sub(s.pos),damage=s.damage*(s.back?.88:1)
   primaryHit(g,damage,impact,false,dir,s.infusion,s.element,s.heavy,f>=carriedAt?s.carried:null,s.attack||s)
-  if(s.infusion==='water'&&s.hit.size===1)waterJet(g,dir,damage)
+  if(s.infusion==='water'&&s.hit.size===1)waterJet(g,dir,damage,s.attack||s)
  }
  if(run.map){
   if(s.back)rayWorld(s.pos,end,obstacle)
@@ -15845,6 +16272,8 @@ function magicStep(s,dt){
   if(item&&s.back)rayWorld(home,up(item,item.height*.5),obstacle)
   if(item&&obstacle.box===item.box&&shootContainer(s,item,end))wall=1
  }
+ // Sweep after impacts so a loose crystal born on this segment can join.
+ if(disc&&s===p.disc&&run.permanent['veil-harvest'])sweepCrystals(s,end)
  s.travel+=s.pos.distanceTo(end);s.pos.copy(end)
  const viewDistance=s.pos.distanceTo(camera.position)
  s.m.position.copy(s.pos);s.m.visible=s.travel>.72&&viewDistance>.72
@@ -15855,7 +16284,13 @@ function magicStep(s,dt){
  shotTrail(s,dt)
  const reach=(disc?19.2:26)*(s.infusion==='wind'?1.32:1)
  if(outward&&(wall<1||s.travel>=reach||s.recall&&s.travel>1.3)){
-  if(!disc)return true
+  if(!disc){releasePattern(s.attack?.technique);return true}
+  if(s.technique){
+   const t=s.technique
+   t.clipped=!!s.hit.size
+   t.width=run.permanent['veil-empty']
+   if(t.width&&!t.clipped&&!s.recall&&wall===1&&s.travel>=reach)t.edge=new Map()
+  }
   s.back=true;s.hit.clear();s.infusion=s.returnInfusion
   const c=s.infusion?skillColor(s.infusion):0xca94ff
   s.glow.material.color.setHex(c)
@@ -15863,6 +16298,7 @@ function magicStep(s,dt){
   spark(s.pos,c,4)
  }
  if(catchNow&&s===p.disc){
+  finishDisc(s)
   p.disc=null;p.catchTime=0;p.nock=Math.max(p.nock,.122*p.reload)
   play('catch',null,.6)
  }
@@ -15925,7 +16361,7 @@ function releaseGlob(p){
   heading.applyAxisAngle(axis,Math.min(cobraTuning.lift,PI/2-pitch))
   const s={kind:'glob',m,echo,element,pos:from.clone(),dir:heading,damage:echoDamage(damage*(multiplier??1),echo),
    v:heading.clone().multiplyScalar(cobraTuning.speed),born:run.time,travel:0,impact:null,trail:0}
-  if(!echo)s.launch=globLaunch(p,heading)
+  if(!echo){s.launch=globLaunch(p,heading);beginWeaponAction(s,'cobra')}
   runRoot.add(m);shots.push(s)
  }
  emit(camera.position,dir.clone())
@@ -17422,7 +17858,87 @@ function hydra(p,c){
 
 </script>
 <script>
-// The order sets the two rows. Only the ID enters the save. Source keys
+// Rank n costs first + (n - 1) * increment. Each step buys a flat unit.
+// The previous private trial's three ranks remain in their original field.
+// Match their value where possible, otherwise preserve the tier fraction.
+const primaryTracks=[]
+const sweepRadius=n=>1+Math.min(9,n)/4
+function primaryTrack(id,name,counter,target,clue,cap,first,increment,prior,benefit,rule,options={}){
+ const primary=id.split('-')[0]
+ const {ceiling,scale=1,effect=n=>'+'+n+' damage'}=options
+ primaryTracks.push({
+  id,name,primary,source:'primary:'+primary+':'+id,symbol:primaries[primary].symbol,
+  counter,target,clue,reward:'Reveal rank zero.',benefit,rule,ceiling,effect,
+  prices:Array.from({length:cap},(_,i)=>first+i*increment),
+  values:Object.freeze(Array.from({length:cap+1},(_,i)=>i/scale)),
+  prior:prior&&Object.freeze([0,...prior])
+ })
+}
+primaryTrack('tide-stitch','Through the line','kills',50,
+ 'Hit the same enemy with a quick shot, then a full draw on your next shot.',
+ 40,200,15,[14,27,40],'Extend a full draw through a line of enemies.',
+ 'Follow a quick shot with a full draw on the same enemy within 1.8 s. Hit up to 3 more in a 9-unit line.',
+ {ceiling:45})
+primaryTrack('tide-stake','Pinning shot','kills',10,
+ 'Hit a foe closing in while you move backward.',
+ 12,200,45,[5,9,12],'Stop a pursuer with a quick shot.',
+ 'Back away and hit a pursuing regular enemy with a quick shot within 7 units. Stops it once every 6 s.',
+ {scale:10,effect:n=>'+'+n+' s hold'})
+primaryTrack('tide-balcony','Descending shot','clears',3,
+ 'Release a full draw while falling from above a foe and hit it.',
+ 31,150,15,[13,22,31],'Hit harder on the way down.',
+ 'Start drawing before your jump peaks. Fire a full draw while falling at least 0.85 units above the enemy. First hit only.',
+ {ceiling:35})
+primaryTrack('sun-fan','Answer in kind','kills',50,
+ 'Make a perfect block in the first 0.2 s of guard and land its counter.',
+ 45,200,15,[15,30,45],'Send a perfect counter through the pack.',
+ 'Make a perfect block, then counter that enemy first within 1.5 s. Hit up to 3 more in a 6-unit fan behind it.',
+ {ceiling:50})
+primaryTrack('sun-rally','Hold the gate','clears',1,
+ 'Block attacks from two different foes.',
+ 68,50,3,[18,40,68],'Restore guard by blocking two different attackers.',
+ 'Block two different foes within 2 s without swinging to restore guard. 6 s cooldown. Cannot repair broken guard.',
+ {effect:n=>'+'+n+' guard'})
+primaryTrack('sun-oath','Duelist’s oath','clears',3,
+ 'Land all three swings of an ordinary combo. Changing targets is fine.',
+ 45,250,20,[18,31,45],'Finish a three-swing duel with a stronger third strike.',
+ 'Hit the same enemy first with each swing of a normal combo. The third hit deals extra damage.',
+ {ceiling:50})
+primaryTrack('veil-cross','Crosscut','kills',50,
+ 'Hit the same enemy on the throw and return.',
+ 31,250,35,[12,21,31],'Sidestep to strengthen a return hit.',
+ 'Step 3 units sideways after throwing. The first enemy hit on the throw and return takes extra damage.',
+ {ceiling:65})
+primaryTrack('veil-empty','Empty arc','clears',1,
+ 'Miss every enemy on the throw, then hit one on the return.',
+ 12,250,55,[5,8,12],'Miss with a full throw to widen the return.',
+ 'Throw to full range without hitting an enemy or wall. The returning Chakram hits a wider area.',
+ {scale:25,effect:n=>'+'+n+' radius'})
+primaryTrack('veil-harvest','Crystal sweep','kills',250,
+ 'Hit three different enemies with one throw. Hits on the return count.',
+ 10,450,250,null,'Collect loose XP with your Chakram.',
+ 'Your returning Chakram collects nearby loose XP. Ranks 2–9 widen its reach. Rank 10 collects on the throw and return.',
+ {effect:n=>n?(n===10?'Throw and return · ':'Return only · ')+sweepRadius(n):'No sweep'})
+primaryTrack('cobra-fall','Rain of venom','clears',3,
+ 'Hit a foe while your glob is falling.',
+ 23,250,30,[8,16,23],'Spray nearby foes with a high lob.',
+ 'Land a glob after it falls 1.5 units. Damage up to 3 more enemies within 3.5 units.',
+ {ceiling:45})
+primaryTrack('cobra-blood','Cold patience','kills',50,
+ 'Hit a foe again after two Poison ticks during the same infection.',
+ 39,200,15,[13,26,39],'Wait for two Poison ticks before striking again.',
+ 'Let Poison tick twice after a glob hit. Hit the same foe again before Poison ends for extra damage.',
+ {ceiling:75})
+primaryTrack('cobra-three','Three vessels','kills',250,
+ 'Poison three different foes with globs. Each must survive its hit.',
+ 10,500,300,[4,7,10],'Strengthen the next two Poison ticks on three foes.',
+ 'Poison three enemies at once with Cobra globs. Each takes +1 damage per rank on its next two ticks. Once per enemy per arena.',
+ {effect:n=>'+'+n+' per tick'})
+const primaryByID=Object.fromEntries(primaryTracks.map(t=>[t.id,t]))
+
+</script>
+<script>
+// The order sets the groups. Only the ID enters the save. Source keys
 // describe committed events, never the temporary powers they may grant.
 const objectivePayout='Gain 10% of the full level target. The last quest adds 30% and one of three run blessings.'
 const upgradeCatalog=[
@@ -17458,7 +17974,7 @@ const upgradeCatalog=[
 
 // Adjusted 13D.1 list prices, indexed by rank already owned. The first
 // eleven radius quotes are special, then groups of five end at 490 XP.
-const shopRevision='13D.2'
+const shopRevision='13D.4-incremental'
 const upgradeTerms={
  'xp-radius':{
   prices:[60,70,70,80,80,90,90,100,100,110,110,...Array.from({length:189},(_,i)=>120+10*Math.floor((i+1)/5))],
@@ -17484,12 +18000,91 @@ const upgradeTerms={
   prices:[240,900,1650,2400],step:1,effect:n=>'+'+n+' HP per arena',
   rule:'Defeat four foes inside an arena in its first minute, before 12:00. Up to three arenas per run, including at full HP.'}
 }
+upgradeCatalog.push(...primaryTracks)
 for(const item of upgradeCatalog){
  Object.assign(item,upgradeTerms[item.id])
+ // Keep old whole units in upgradeRanks. Two payments buy one such unit.
+ if(item.step===2){
+  item.wholeCap=item.prices.length
+  item.prices=item.prices.flatMap(n=>[n/2,n/2])
+  item.step=1
+ }
  Object.freeze(item.prices)
  Object.freeze(item)
 }
-function upgradeEffect(item,rank){return item.effect(item.step*rank)}
+function upgradeValue(item,rank){return item.values?item.values[rank]:item.step*rank}
+function upgradeEffect(item,rank){return item.effect(upgradeValue(item,rank))}
+
+</script>
+<script>
+// Saved progress is separate from Cobra picks, the wallet and paid ranks.
+// Unknown primaries and future feat IDs pass through without granting rights.
+const unconfirmedFeats=new Set()
+function validPrimaryProgress(table){
+ return saveObject(table)&&Object.keys(primaries).every(id=>{
+  if(!Object.hasOwn(table,id))return true
+  const row=table[id]
+  return saveObject(row)&&statCount(row.kills)&&statCount(row.clears)&&validUpgradeIDs(row.feats)
+ })
+}
+function checkPrimaryProgress(data){
+ const old=profile.primaryProgress
+ if(!validPrimaryProgress(old))return
+ for(const id of Object.keys(primaries)){
+  const a=old[id],b=data.primaryProgress?.[id]
+  if(a&&(!b||b.kills<a.kills||b.clears<a.clears||a.feats.some(f=>!b.feats.includes(f))))
+   throw Error('Older primary progress')
+ }
+}
+function rememberPrimaryProgress(data){
+ if(!data.primaryProgress)return
+ // Do not leak pending increments through a reference to the confirmed save.
+ profile.primaryProgress={...data.primaryProgress}
+ for(const id of Object.keys(primaries)){
+  const row=data.primaryProgress[id]
+  if(row){
+   profile.primaryProgress[id]={...row,feats:row.feats.slice()}
+   for(const feat of row.feats)unconfirmedFeats.delete(feat)
+  }
+ }
+}
+function progressRow(data,id){
+ const rows=data.primaryProgress??={}
+ return rows[id]??={kills:0,clears:0,feats:[]}
+}
+function revealPrimaryTracks(data){
+ let found=0
+ for(const item of primaryTracks){
+  const row=data.primaryProgress?.[item.primary]
+  if(!row||row[item.counter]<item.target||!row.feats.includes(item.id))continue
+  const ids=data.upgradeDiscoveries??=[]
+  if(!ids.includes(item.id)){ids.push(item.id);found++}
+ }
+ return found
+}
+function confirmPrimaryFeat(id){
+ const key=player.id
+ if(!run?.map||mode!=='play'||run.phase!=='fight'||!primaryTracks.some(t=>t.primary===key&&t.id===id))return
+ const feats=profile.primaryProgress?.[key]?.feats
+ if(Array.isArray(feats)&&feats.includes(id))return
+ let found=0
+ const saved=writeSave(data=>{
+  const row=progressRow(data,key)
+  if(row.feats.includes(id))return false
+  row.feats.push(id)
+  found=revealPrimaryTracks(data)
+ })
+ if(!saved)unconfirmedFeats.add(id)
+ if(!saved||found)upgradeNotification(saved,found)
+}
+function settlePrimaryProgress(data,won){
+ for(const [id,n] of Object.entries(run.primaryKills)){
+  const row=progressRow(data,id)
+  row.kills+=n
+  if(won&&player.id===id&&n>=10)row.clears++
+ }
+ return revealPrimaryTracks(data)
+}
 
 </script>
 <script>
@@ -17538,21 +18133,56 @@ const unconfirmedUpgrades=new Set()
 function validUpgradeIDs(ids){
  return Array.isArray(ids)&&ids.every(id=>typeof id==='string'&&id.trim())&&new Set(ids).size===ids.length
 }
-function validUpgradeRank(item,n){return statCount(n)&&n<=item.prices.length}
-function validUpgradeRanks(table){
- return saveObject(table)&&upgradeCatalog.every(item=>
-  !Object.hasOwn(table,item.id)||validUpgradeRank(item,table[item.id]))
+// A legacy rank always keeps its original unit. Never read a future or
+// retired key as a purchase. All maps are optional and copied on write.
+function legacyRank(data,item){
+ const n=data.upgradeRanks?.[item.id]
+ if(!statCount(n))return 0
+ if(item.primary)return item.prior?.[n]??0
+ return n<=(item.wholeCap??item.prices.length)?n:0
+}
+function validRankMaps(data){
+ const {upgradeRanks:ranks,upgradeHalfSteps:halves,primarySteps:steps}=data
+ if([ranks,halves,steps].some(m=>m!==undefined&&!saveObject(m)))return false
+ return upgradeCatalog.every(item=>{
+  const id=item.id,n=ranks?.[id],half=halves?.[id],step=steps?.[id]
+  if(n!==undefined&&(!item.primary||item.prior)&&
+     (!statCount(n)||n>(item.wholeCap??(item.primary?3:item.prices.length))))return false
+  if(item.wholeCap&&half!==undefined&&(!statCount(half)||half>1||half&&n===item.wholeCap))return false
+  return !item.primary||step===undefined||statCount(step)&&step<=item.prices.length
+ })
 }
 function paidRank(data,item){
- const table=data.upgradeRanks
- return saveObject(table)&&Object.hasOwn(table,item.id)&&validUpgradeRank(item,table[item.id])?table[item.id]:0
+ const old=legacyRank(data,item)
+ if(item.primary){
+  const step=data.primarySteps?.[item.id]
+  return statCount(step)&&step<=item.prices.length?Math.max(old,step):old
+ }
+ if(!item.wholeCap)return old
+ return 2*old+Number(old<item.wholeCap&&data.upgradeHalfSteps?.[item.id]===1)
+}
+function rememberRanks(data){
+ for(const key of ['upgradeRanks','upgradeHalfSteps','primarySteps']){
+  if(data[key])profile[key]={...data[key]}
+  else delete profile[key]
+ }
+}
+function storeRank(data,item,next){
+ if(item.primary)(data.primarySteps??={})[item.id]=next
+ else if(!item.wholeCap)(data.upgradeRanks??={})[item.id]=next
+ else if(next%2)(data.upgradeHalfSteps??={})[item.id]=1
+ else{
+  (data.upgradeRanks??={})[item.id]=next/2
+  delete data.upgradeHalfSteps[item.id]
+ }
 }
 function effectiveRank(data,item){
  const paid=paidRank(data,item)
  return item.id==='nectar-healing'?Math.max(paid,nectarBonus(data.nectarBonus)):paid
 }
 function usableSave(data){
- return (!Object.hasOwn(data,'upgradeRanks')||validUpgradeRanks(data.upgradeRanks))&&
+ return (!Object.hasOwn(data,'primaryProgress')||validPrimaryProgress(data.primaryProgress))&&
+  validRankMaps(data)&&
   (!Object.hasOwn(data,'upgradeDiscoveries')||validUpgradeIDs(data.upgradeDiscoveries))&&
   (!Object.hasOwn(data,'primaryPicks')||validPicks(data.primaryPicks))&&
   (!Object.hasOwn(data,'labyrinth')||validLabyrinth(data.labyrinth))&&
@@ -17579,6 +18209,7 @@ function currentSave(raw){
  if(!data&&seenSave)throw Error('Profile removed')
  const latest=data||{...profile}
  if(!usableSave(latest))throw Error('Unsupported save')
+ checkPrimaryProgress(latest)
  if(validPicks(profile.primaryPicks)){
   for(const [id,n] of Object.entries(profile.primaryPicks)){
    if((latest.primaryPicks?.[id]??0)<n)throw Error('Older primary record')
@@ -17594,8 +18225,13 @@ function currentSave(raw){
  if(validUpgradeIDs(profile.upgradeDiscoveries)&&profile.upgradeDiscoveries.some(id=>!ids?.includes(id)))
   throw Error('Older upgrade discoveries')
  for(const item of upgradeCatalog){
-  if(paidRank(latest,item)<paidRank(profile,item))throw Error('Older upgrade ranks')
+  if(paidRank(latest,item)<paidRank(profile,item)||legacyRank(latest,item)<legacyRank(profile,item)||
+     item.primary&&(latest.primarySteps?.[item.id]??0)<(profile.primarySteps?.[item.id]??0))throw Error('Older upgrade ranks')
  }
+ // Keep the retired private rank as history, never as a sweep purchase.
+ const archived=profile.upgradeRanks?.['veil-weave']
+ if(statCount(archived)&&archived<=3&&!(latest.upgradeRanks?.['veil-weave']>=archived))
+  throw Error('Older archived rank')
  if(uncertainPurchase){
   // A failed readback can mean either no write or a committed purchase.
   // Do not allow another write until both halves agree with one outcome.
@@ -17604,8 +18240,9 @@ function currentSave(raw){
   if(!(n===paid&&wallet===balance||n===rank+1&&wallet===balance-price))throw Error('Unresolved purchase')
   uncertainPurchase=null
  }
+ rememberPrimaryProgress(latest)
  if(ids)rememberUpgrades(ids)
- if(latest.upgradeRanks)profile.upgradeRanks={...latest.upgradeRanks}
+ rememberRanks(latest)
  if(latest.labyrinth)profile.labyrinth={...latest.labyrinth,best:{...latest.labyrinth.best}}
  return latest
 }
@@ -17626,7 +18263,8 @@ function commitSave(raw,data,purchase){
  if(localStorage.getItem(bestKey)!==text)throw Error('Save not confirmed')
  uncertainPurchase=null
  seenSave=storage=true
- if(data.upgradeRanks)profile.upgradeRanks={...data.upgradeRanks}
+ rememberPrimaryProgress(data)
+ rememberRanks(data)
  if(data.upgradeDiscoveries)rememberUpgrades(data.upgradeDiscoveries)
  if(data.primaryPicks)profile.primaryPicks=data.primaryPicks
  if(data.labyrinth)profile.labyrinth=data.labyrinth
@@ -17663,7 +18301,7 @@ function savedUpgrades(){
 function discoverUpgrade(source){
  if(!run?.map||mode!=='play')return
  const entry=upgradeCatalog.find(item=>item.source===source)
- if(!entry)return
+ if(!entry||entry.primary)return
  const {id}=entry
  let added=false
  const saved=writeSave(data=>{
@@ -17674,9 +18312,12 @@ function discoverUpgrade(source){
  })
  if(saved&&!added)return
  if(!saved)unconfirmedUpgrades.add(id)
+ upgradeNotification(saved,1)
+}
+function upgradeNotification(saved,n){
  // Coalesce discoveries in a single short HUD line. Drafts freeze run time.
  const notice=run.upgradeNotice
- const count=(notice?.until>run.time?notice.count:0)+Number(saved)
+ const count=(notice?.until>run.time?notice.count:0)+(saved?n:0)
  run.upgradeNotice={until:run.time+3,count,failed:!saved||notice?.until>run.time&&notice.failed}
 }
 
@@ -17731,6 +18372,7 @@ function settleLabyrinth(outcome){
  receipt.saved=writeSave(data=>{
   if(![earnedXP,kills,ms,level,credit].every(statCount)||!statDamage(damage)||!level)throw Error('Invalid run')
   const s=data.labyrinth??=emptyLabyrinth(),b=s.best
+  receipt.found=settlePrimaryProgress(data,won)
   s.completed++
   if(won){
    s.wins++
@@ -17782,8 +18424,7 @@ function buyUpgrade(quote){
   if(revision!==shopRevision||!upgradeCatalog.includes(item)||!data.upgradeDiscoveries?.includes(item.id)||
      paidRank(data,item)!==paid||effectiveRank(data,item)!==rank||item.prices[rank]!==price||
      !statCount(price)||!price||data.labyrinth?.balance!==balance||balance<price)return stale
-  const ranks=data.upgradeRanks??={}
-  ranks[item.id]=rank+1
+  storeRank(data,item,rank+1)
   data.labyrinth.balance-=price
   commitSave(raw,data,quote)
   return null
@@ -17798,7 +18439,7 @@ function buyUpgrade(quote){
 // Freeze purchased effects for the whole run, including after a primary swap.
 // If storage fails mid-session keep the last confirmed values.
 function permanentBonuses(data=shopState()||profile){
- return Object.freeze(Object.fromEntries(upgradeCatalog.map(item=>[item.id,effectiveRank(data,item)*item.step])))
+ return Object.freeze(Object.fromEntries(upgradeCatalog.map(item=>[item.id,upgradeValue(item,effectiveRank(data,item))])))
 }
 
 </script>
@@ -17824,6 +18465,7 @@ function startRun(map,primaryId,seed){
  audio.start();clearActors();waiting=[]
  player=armPlayer(primaryId,false);hands=loadHands(primaryId)
  run={map,time:0,wave:0,cleared:0,kills:0,hits:0,shots:0,damage:0,coins:0,drinks:2,phase:'start',vfx:0}
+ run.primaryKills={}
  run.permanent=permanentBonuses()
  player.max+=run.permanent['starting-health']
  player.health=player.max
@@ -18148,7 +18790,7 @@ const elementTitle=element=>element[0].toUpperCase()+element.slice(1)
 const infusionPoints={
  tide:['Quick shot','Full draw'],
  sun:['Third swing','Block counter'],
- veil:['Outbound throw','Return flight']
+ veil:['Throw','Return']
 }
 const infusionEffects={
  water:'Push enemies back and pierce one more target.',
@@ -18847,12 +19489,44 @@ function placePickup(g,amount,kind,lift){
  gem.add(magnet?halo(0xffbe41,1.95,.78):heart?halo(0xff2d57,1.45,.72):halo(0x16bcff,1.7,.92))
  gem.position.copy(pos);gem.position.y+=.72+lift
  runRoot.add(gem)
- run.drops.push({pos,gem,amount,heart,magnet,lift,piece:g.piece,born:run.time,pull:null})
+ const loose=kind==='xp'&&!controlBoss(g)&&!g.encounterToken
+ run.drops.push({pos,gem,amount,heart,magnet,lift,loose,piece:g.piece,born:run.time,pull:null})
 }
 
 // Only idle crystals are unclaimed. A normal pull or Windfall already
 // owns its payout. Both use the original attraction and arrival path.
 function unclaimedXP(drop){return drop.amount>0&&drop.pull===null}
+
+// Reserve an ordinary pull, including for a newly dropped gem. Normal
+// arrival owns the payment, crystal bonuses, level checks and removal.
+function startCrystalPull(drop){
+ drop.pull=run.time
+ drop.height=drop.gem.position.y-drop.pos.y
+}
+function sweepCrystals(s,end){
+ const rank=run.permanent['veil-harvest'],t=s.technique
+ // A hall can hold loose XP too. Only the combat feats require an arena.
+ if(!rank||!s.back&&rank<10||s.echo||s!==player.disc||!t||!sameWeaponVisit(t.visit))return
+ const room=t.visit.room,from=s.pos,dx=end.x-from.x,dz=end.z-from.z
+ if(room.type==='ladder'||!insideArena(room,t.launch))return
+ const radius=sweepRadius(rank),lengthSq=dx*dx+dz*dz
+ const deck=floorUnder(player),eye=up(player,player.eye)
+ if(!deck||rayWorld(from,end)<1)return
+ for(const drop of run.drops){
+  const {pos,gem}=drop
+  if(!drop.loose||!unclaimedXP(drop)||drop.piece&&drop.piece!==room||
+     run.encounter?.portal?.pos.equals(pos)||Math.abs(pos.y-deck.y)>.45)continue
+  const x=pos.x-from.x,z=pos.z-from.z,f=lengthSq?clamp((x*dx+z*dz)/lengthSq):0
+  if((x-f*dx)**2+(z-f*dz)**2>radius**2+1e-10)continue
+  const point=from.clone().lerp(end,f),height=point.y-pos.y
+  // Measure from the fixed floor, independent of the gem's bob or age.
+  if(height<0||height>2.5||!insideArena(room,point)||!insideArena(room,pos)||
+     Math.abs(floorY(point.x,point.y,point.z)-pos.y)>.45)continue
+  if(rayWorld(eye,point)<1||rayWorld(point,gem.position)<1||rayWorld(up(player,.82),gem.position)<1||
+     !continuousCrystalFloor(room,deck,pos))continue
+  startCrystalPull(drop)
+ }
+}
 
 function collectMapXP(){
  let gain=0
@@ -18901,8 +19575,7 @@ function updateXP(){
    if(distanceSq>radius**2&&!extendedPull(drop,distanceSq,radius))continue
    if(rayWorld(gem.position,up(player,.82))<1)continue
    if(drop.heart)slots--
-   drop.pull=run.time
-   drop.height=gem.position.y-pos.y
+   startCrystalPull(drop)
   }
   const k=clamp((run.time-drop.pull)/.18)
   gem.position.lerpVectors(pos,player.pos,k*k)
@@ -19108,124 +19781,211 @@ function alternate(p,k){
 
 </script>
 <script>
-// Keep the buttons in place when another tab updates the save. Never put
-// locked upgrade names, icons or IDs into the rendered or accessible labels.
-function renderUpgrades(message=''){
+// Only catalog strings and validated numbers go into the tiles. A locked
+// track has no name, ID, icon, price or effect in the dialog.
+function rankTile(item,data){
+ const rank=effectiveRank(data,item),cap=item.prices.length,price=item.prices[rank]
+ const missing=price-(data.labyrinth?.balance??0)
+ const mark=item.symbol==='vial'?'<svg aria-hidden="true"><use href="#vial"/></svg>':sigil(item.symbol)
+ const state=!price?'Maxed':rank?'Owned':'Discovered'
+ const line=(label,n)=>'<span class="trackLine"><span>'+label+'</span>'+upgradeEffect(item,n)+'</span>'
+ const cost=price?'<b>'+price+' XP</b>'+(missing>0?missing+' short':'Affordable'):'Maximum rank'
+ return {
+  style:!price?'maxed':missing>0?'short':'ready',
+  html:'<span class="trackTitle"><i>'+mark+'</i><b>'+item.name+'</b></span>'+
+   '<small>'+state+'<span>Rank '+rank+' / '+cap+'</span></small>'+
+   '<span class="trackBar" style="--fill:'+100*rank/cap+'%"></span>'+
+   line(price?'Now':'Final',rank)+(price?line('Next',rank+1):'')+
+   '<strong>'+cost+'</strong>'
+ }
+}
+function renderUpgrades(message='',purchased=false){
  const data=shopState(),ids=data?(data.upgradeDiscoveries||[]):null
  const balance=data?.labyrinth?.balance??0
  $('upgradeBalance').textContent=(ids?balance:'—')+' XP available'
  const found=upgradeCatalog.filter(item=>ids?.includes(item.id)).length
  $('upgradeCount').textContent=(ids?found:'—')+' / '+upgradeCatalog.length+' discovered'
+ $('reviewHint').hidden=!found
  $('upgradeWarning').textContent=[message,!ids?'Save unavailable. Check storage access or incompatible data. Purchases disabled.':
+  unconfirmedFeats.size?'Feat save unconfirmed. Repeat missing feats after storage recovers.':
   unconfirmedUpgrades.size?'Some finds could not be verified. Check these tiles and retry missing finds.':''].filter(Boolean).join(' ')
- $('upgradeHelp').hidden=found===upgradeCatalog.length
- let pickups=0,quests=0
+ const hint='Bank XP on defeat or portal exit.'
+ $('upgradeHelp').textContent=hint
+ const warning=$('upgradeWarning')
+ warning.classList.toggle('receipt',purchased&&!!ids&&!unconfirmedUpgrades.size&&!unconfirmedFeats.size)
+ const counts={}
  for(const item of upgradeCatalog){
   const quest=item.source.startsWith('quest:')
-  const row=$(quest?'questFinds':'pickupFinds')
-  const index=quest?quests++:pickups++
+  const group=item.primary||(quest?'quest':'pickup')
+  const row=$(group+'Finds')
+  const index=counts[group]??0
+  counts[group]=index+1
+  // Keep the actual focus target across purchases and storage events.
   let tile=row.children[index]
   if(!tile){
    tile=document.createElement('button')
    row.append(tile)
+   tile.onfocus=()=>{
+    if(warning.classList.contains('receipt'))warning.textContent=''
+    $('upgradeHelp').textContent=tile.classList.contains('found')?item.benefit:hint
+   }
    tile.onclick=e=>{
+    if(e.detail>1)return
     tile.focus()
-    if(e.detail<=1&&tile.classList.contains('found'))reviewRank(item)
+    if(tile.classList.contains('found'))reviewRank(item)
    }
   }
-  const label=(quest?'Quest ':'Find ')+'0'+(index+1)
-  const known=ids?.includes(item.id)
-  tile.className=known?'found':'sealed'
-  if(known){
+  if(ids?.includes(item.id)){
+   const view=rankTile(item,data)
+   tile.className='found '+view.style
    tile.removeAttribute('aria-label')
-   const mark=item.symbol==='vial'?'<svg aria-hidden="true"><use href="#vial"/></svg>':sigil(item.symbol)
-   const rank=effectiveRank(data,item),price=item.prices[rank]
-   const state=price?'Next · '+upgradeEffect(item,rank+1):'Maximum rank'
-   const cost=price?price+' XP'+(price>balance?' · Need '+(price-balance)+' more':''):''
-   tile.classList.toggle('short',price>balance)
    tile.setAttribute('aria-haspopup','dialog')
-   tile.innerHTML='<i>'+mark+'</i><b>'+item.name+'</b><small>Rank '+rank+' / '+item.prices.length+'</small>'+
-    '<span>'+upgradeEffect(item,rank)+'</span><span>'+state+'</span><strong>'+cost+'</strong>'
+   tile.innerHTML=view.html
   }else{
+   const label=(item.primary?primaries[group].name+' ':quest?'Quest ':'Find ')+String(index+1).padStart(2,'0')
+   let state=ids?'Locked':'Unverified'
+   if(ids&&item.primary){
+    const progress=data.primaryProgress?.[group]
+    const n=Math.min(item.target,progress?.[item.counter]??0)
+    state=n+'/'+item.target+' '+(item.target===1?'clear':item.counter)+' · Feat '+(progress?.feats.includes(item.id)?'saved':'needed')
+   }
+   tile.className='sealed'
    tile.removeAttribute('aria-haspopup')
-   const state=ids?'Locked':'Unverified'
    tile.setAttribute('aria-label',label+'. '+state+'. '+item.clue)
-   tile.innerHTML='<i>?</i><b>'+label+'</b><span>'+item.clue+'</span><small>'+state+'</small>'
+   tile.innerHTML='<span class="trackTitle"><i>?</i><b>'+label+'</b></span><small>'+state+'</small><span class="clue">'+item.clue+'</span>'
   }
+  if(document.activeElement===tile&&ids?.includes(item.id))$('upgradeHelp').textContent=item.benefit
  }
+ revealUpgradeFocus()
+}
+function revealUpgradeFocus(){
+ if(!$('upgradesPanel').open)return
+ const focus=document.activeElement
+ const grid=$('upgradeGrid')
+ if(grid.contains(focus)||$('rankPanel').contains(focus))focus.scrollIntoView({block:'nearest'})
+ const first=$('pickupFinds').firstElementChild
+ if(first&&grid.contains(focus)&&focus.offsetTop===first.offsetTop&&grid.clientHeight>first.offsetHeight+40)grid.scrollTop=0
 }
 function openUpgradesPanel(){
  const dialog=$('upgradesPanel')
  if(mode!=='select'||dialog.open)return
+ upgradeColumn=null
  renderUpgrades()
- if(document.activeElement===document.body)$('openUpgrades').focus()
+ // Restore to a safe launcher even if U was pressed on Enter labyrinth.
+ $('openUpgrades').focus()
  dialog.showModal()
  $('pickupFinds').firstElementChild.focus()
- dialog.scrollTop=0
-}
-function handleUpgradeKey(event){
- if(event.ctrlKey||event.metaKey||event.altKey)return
- const key=event.code,dialog=$('upgradesPanel')
- if(key==='KeyU'){
-  event.preventDefault()
-  if($('rankPanel').open)closeRank()
-  dialog.close()
-  return
- }
- if($('rankPanel').open)return
- const tiles=[...dialog.querySelectorAll('.findRow button')]
- const i=tiles.indexOf(document.activeElement)
- if(i<0)return
- const steps={ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}
- if(!(key in steps))return
- event.preventDefault()
- if(key==='ArrowRight'||key==='ArrowLeft'){
-  tiles[(i+steps[key]+tiles.length)%tiles.length].focus()
-  return
- }
- // Navigate by actual geometry so wrapped grids work on narrow screens.
- const center=b=>b.offsetLeft+b.offsetWidth/2
- const from=tiles[i],distance=b=>Math.abs(center(b)-center(from))
- tiles.filter(b=>(b.offsetTop-from.offsetTop)*steps[key]>0)
-  .sort((a,b)=>(a.offsetTop-b.offsetTop)*steps[key]||distance(a)-distance(b))[0]?.focus()
+ $('upgradeGrid').scrollTop=0
 }
 
+// Align with rendered rows, including groups with different column counts.
+// Keep the original x for a vertical round trip through a shorter row.
+let upgradeColumn=null
+function adjacentUpgrade(tiles,from,key){
+ const rect=b=>b.getBoundingClientRect()
+ const x=b=>{const r=rect(b);return r.left+r.width/2}
+ const y=b=>rect(b).top
+ const row=tiles.filter(b=>y(b)===y(from))
+ const i=row.indexOf(from)
+ if(key==='ArrowUp'||key==='ArrowDown'){
+  const direction=key==='ArrowUp'?-1:1
+  const column=upgradeColumn?.tile===from?upgradeColumn.x:x(from)
+  const distance=b=>Math.abs(x(b)-column)
+  const next=tiles.filter(b=>(y(b)-y(from))*direction>0)
+   .sort((a,b)=>(y(a)-y(b))*direction||distance(a)-distance(b))[0]||from
+  upgradeColumn={tile:next,x:column}
+  return next
+ }
+ return ({Home:row[0],End:row.at(-1),ArrowLeft:row[i-1],ArrowRight:row[i+1]})[key]||from
+}
+function handleUpgradeKey(event){
+ const key=event.code,review=$('rankPanel').open
+ const dialog=review?$('rankPanel'):$('upgradesPanel')
+ if(event.ctrlKey||event.metaKey||event.altKey||event.isComposing){
+  if(['Enter','NumpadEnter','Space'].includes(key))event.preventDefault()
+  return
+ }
+ if(key==='KeyU'){
+  event.preventDefault()
+  if(review)closeRank()
+  $('upgradesPanel').close()
+  return
+ }
+ const focus=document.activeElement
+ if(key==='Tab'){
+  upgradeColumn=null
+  event.preventDefault()
+  const buttons=[...dialog.querySelectorAll('button:not([hidden]):enabled')]
+  const i=buttons.indexOf(focus)
+  buttons[(i+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus()
+  return
+ }
+ if(review&&dialog.classList.contains('primaryReview')){
+  const detail=$('rankDetails'),page=detail.clientHeight*.8
+  const movement={ArrowUp:-42,ArrowDown:42,PageUp:-page,PageDown:page,Home:-Infinity,End:Infinity}
+  if(Object.hasOwn(movement,key)){
+   event.preventDefault()
+   detail.scrollTop=clamp(detail.scrollTop+movement[key],0,detail.scrollHeight)
+  }
+  return
+ }
+ if(review||!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(key))return
+ event.preventDefault()
+ const tiles=[...dialog.querySelectorAll('.findRow button')]
+ const target=tiles.includes(focus)?adjacentUpgrade(tiles,focus,key):tiles[0]
+ target.focus()
+ revealUpgradeFocus()
+}
+
+let reviewTile=null
 function closeRank(){
  activeQuote=null
  $('rankPanel').close()
+ $('rankTitle').textContent=$('rankDetails').textContent=$('rankCost').textContent=''
+ $('buyRank').textContent=''
+ reviewTile?.focus()
+ reviewTile=null
+ revealUpgradeFocus()
 }
 function reviewRank(item){
  if(mode!=='select'||run||!$('upgradesPanel').open||$('rankPanel').open)return
  const data=shopState()
  if(!data?.upgradeDiscoveries?.includes(item.id))return renderUpgrades()
  const rank=effectiveRank(data,item),price=item.prices[rank],wallet=data.labyrinth?.balance??0
- const quote=quoteUpgrade(item.id,data)
+ const quote=quoteUpgrade(item.id,data),cap=item.prices.length
+ $('rankPanel').classList.toggle('primaryReview',!!item.primary)
  $('rankTitle').textContent=item.name
- const carry=rank>paidRank(data,item)?' · Includes prior Nectar bonus':''
- $('rankDetails').innerHTML='<strong>Rank '+rank+' / '+item.prices.length+carry+'</strong>'+
-  '<div>Now · '+upgradeEffect(item,rank)+'</div>'+
-  (price?'<div>Next · '+upgradeEffect(item,rank+1)+'</div>':'<div>Maximum rank</div>')+
-  '<p>'+item.benefit+' '+item.rule+'</p>'
- $('rankCost').textContent=wallet+' XP available'+(!price?'':price>wallet?
-  ' · Price '+price+' XP · Need '+(price-wallet)+' more':
-  ' · '+(wallet-price)+' XP after purchase')
+ const carry=rank>paidRank(data,item)?'<div>Includes prior Nectar bonus</div>':
+  item.primary&&legacyRank(data,item)?'<div>Includes '+legacyRank(data,item)+' ranks from the earlier trial</div>':''
+ const effect=(label,n)=>'<div><small>'+label+' · Rank '+n+'</small><b>'+upgradeEffect(item,n)+'</b></div>'
+ $('rankDetails').innerHTML='<div class="rankEffects">'+(price?
+  effect('Now',rank)+effect('Next',rank+1)+effect('Cap',cap):effect('Maxed',cap))+'</div>'+
+  carry+'<p>'+(item.primary?'':item.benefit+' ')+item.rule+'</p>'
+ $('rankCost').innerHTML='<span>'+wallet+' XP available</span>'+(!price?'':'<span>Price '+price+' XP</span><strong>'+
+  (price>wallet?'Need '+(price-wallet)+' more XP':(wallet-price)+' XP left')+'</strong>')
  const buy=$('buyRank')
  buy.hidden=!quote
  buy.disabled=!quote
- buy.textContent=quote?'Buy rank '+(rank+1)+' · '+price+' XP':''
+ buy.innerHTML=quote?'Buy rank '+(rank+1)+' · '+price+' XP <kbd>Enter</kbd>':''
+ $('cancelRank').firstChild.textContent=quote?'Cancel ':'Back '
+ reviewTile=document.activeElement
  const focus=quote?buy:$('cancelRank')
  $('rankPanel').showModal()
- focus.focus()
+ focus.focus({preventScroll:true})
+ $('rankPanel').scrollTop=0
+ $('rankDetails').scrollTop=0
+ revealUpgradeFocus()
 }
 async function confirmRank(event){
  const quote=activeQuote,buy=$('buyRank')
  if(!quote||buy.disabled||event.detail>1||!$('rankPanel').open)return
  buy.disabled=true
+ buy.textContent='Saving…'
  const commit=()=>{
   if(activeQuote!==quote||!$('rankPanel').open)return
   const error=buyUpgrade(quote)
   closeRank()
-  renderUpgrades(error||quote.item.name+' · Rank '+(quote.rank+1)+' saved · Spent '+quote.price+' XP')
+  renderUpgrades(error||quote.item.name+' · Rank '+(quote.rank+1)+' saved · Spent '+quote.price+' XP · '+(quote.balance-quote.price)+' XP left',!error)
   refreshPrimaryAccess()
  }
  // Serialize simultaneous shop confirmations where Web Locks is available.
@@ -19595,10 +20355,16 @@ function bindControls(){
  bindCodex()
  bindVolume()
  $('openUpgrades').onclick=openUpgradesPanel
- $('cancelRank').onclick=closeRank
- $('rankPanel').oncancel=closeRank
+ $('cancelRank').onclick=e=>{if(e.detail<=1)closeRank()}
+ $('rankPanel').oncancel=e=>{e.preventDefault();closeRank()}
+ $('upgradeGrid').onpointerdown=()=>{upgradeColumn=null}
+ // The second press can land on the newly opened dialog or the tile
+ // behind it. Leave focus on the control selected by the first click.
+ for(const id of ['upgradesPanel','rankPanel']){
+  $(id).onmousedown=e=>{if(e.button===0&&(e.detail>1||e.target===$(id)))e.preventDefault()}
+ }
  $('buyRank').onclick=confirmRank
- $('closeUpgrades').onclick=()=>$('upgradesPanel').close()
+ $('closeUpgrades').onclick=e=>{if(e.detail<=1)$('upgradesPanel').close()}
  $('openStats').onclick=()=>showLifetime()
  $('closeStats').onclick=()=>$('statsPanel').close()
  $('autoAttack').checked=profile.autoAttack
@@ -19637,7 +20403,7 @@ function bindControls(){
  if(!document.pointerLockElement&&mode==='play')pause()
  if(document.pointerLockElement&&mode!=='play')document.exitPointerLock()
  })
- window.addEventListener('resize',sizeView)
+ window.addEventListener('resize',()=>{sizeView();upgradeColumn=null;revealUpgradeFocus()})
  window.addEventListener('storage',event=>{
   if(event.key===bestKey||event.key===null){
    refreshPrimaryAccess()
@@ -19658,7 +20424,7 @@ function bindControls(){
   return
  }
  if(e.repeat||mode==='load'){
-  if($('upgradesPanel').open)e.preventDefault()
+  if($('upgradesPanel').open||mode==='select'&&['Enter','NumpadEnter','Space'].includes(k))e.preventDefault()
   return
  }
  if(mode==='select'&&e.target===routeSeed){
@@ -20045,7 +20811,8 @@ function showResults(outcome,bank,message,mastery){
   ['XP banked',receipt?.saved?'+'+statNumber(receipt.banked):'—'],
   ['Labyrinth balance',receipt?.saved?statNumber(receipt.balance)+' XP':'—']])
  $('saveWarning').textContent=!receipt?.saved?'Save unconfirmed. XP and stats may be missing. Check Lifetime before your next run.':
-  run.primaryPick?.count===null?'Primary pick save unconfirmed. Check the start screen.':''
+  run.primaryPick?.count===null?'Primary pick save unconfirmed. Check the start screen.':
+  receipt.found?receipt.found+' new primary upgrade'+(receipt.found===1?'':'s')+' · Open Upgrades at primary selection.':''
  $('earned').textContent=routeLoadout()
  $('earned').scrollTop=0
 }
